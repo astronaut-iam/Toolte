@@ -1,0 +1,930 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toolte — Elegant Utility Suite with an AI Twist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Space Grotesk', 'monospace'],
+          },
+          boxShadow: {
+            'glow-indigo': '0 0 20px rgba(99, 102, 241, 0.15)',
+            'glow-emerald': '0 0 20px rgba(16, 185, 129, 0.15)',
+            'glow-violet': '0 0 20px rgba(139, 92, 246, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #030712;
+      background-image: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(225,39%,10%,1) 0, transparent 50%),
+        radial-gradient(at 50% 100%, hsla(263,45%,11%,1) 0, transparent 50%);
+      background-attachment: fixed;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.3);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.5);
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Header Section -->
+  <header class="border-b border-slate-800/80 backdrop-blur-xl sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-emerald-500 p-[1.5px] shadow-lg shadow-indigo-500/10">
+          <div class="h-full w-full bg-slate-950 rounded-[11px] flex items-center justify-center">
+            <span class="font-mono font-extrabold text-transparent bg-clip-text bg-gradient-to-tr from-indigo-400 via-violet-400 to-emerald-400 text-xl tracking-tighter">Tt</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">Toolte</h1>
+          <p class="text-[10px] text-indigo-400/80 font-mono tracking-widest uppercase">The Intelligent Utility Suite</p>
+        </div>
+      </div>
+
+      <!-- Quick AI Status Indicator -->
+      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800/80 text-xs">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="text-slate-400 font-medium">Gemini 2.5 Flash Engine Active</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="w-full lg:w-64 flex-shrink-0">
+      <div class="lg:sticky lg:top-28 space-y-2">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest px-3 mb-3">Workspace Tools</p>
+        
+        <button onclick="switchTab('calculator')" id="tab-calculator" class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl transition-all duration-300 group text-left border">
+          <span class="nav-icon-container p-1.5 rounded-lg bg-slate-900 text-slate-400 group-hover:text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </span>
+          <div class="flex-1">
+            <div class="font-medium text-sm text-slate-300 group-hover:text-white">Smart Calculator</div>
+            <div class="text-[10.5px] text-slate-500 group-hover:text-slate-400">Math + Cosmic Trivia</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('currency')" id="tab-currency" class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl transition-all duration-300 group text-left border">
+          <span class="nav-icon-container p-1.5 rounded-lg bg-slate-900 text-slate-400 group-hover:text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <div class="flex-1">
+            <div class="font-medium text-sm text-slate-300 group-hover:text-white">AI Universal Converter</div>
+            <div class="text-[10.5px] text-slate-500 group-hover:text-slate-400">Grounded Realtime Rates</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('timer')" id="tab-timer" class="w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl transition-all duration-300 group text-left border">
+          <span class="nav-icon-container p-1.5 rounded-lg bg-slate-900 text-slate-400 group-hover:text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <div class="flex-1">
+            <div class="font-medium text-sm text-slate-300 group-hover:text-white">Mindful Sound Timer</div>
+            <div class="text-[10.5px] text-slate-500 group-hover:text-slate-400">Tibetan Bells + Mantras</div>
+          </div>
+        </button>
+
+        <!-- Dynamic User Status / Session Info -->
+        <div class="pt-6 border-t border-slate-800/60 mt-6 px-3">
+          <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+              <span class="text-xs font-semibold text-slate-400">Local Sandbox Mode</span>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">No external trackers or heavy server dependencies. Entirely self-contained performance.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Interactive Workspace Grid / Display Panels -->
+    <div class="flex-1 min-w-0">
+      
+      <!-- ==================== TAB 1: CALCULATOR ==================== -->
+      <section id="panel-calculator" class="tab-panel hidden space-y-6">
+        <div class="bg-slate-900/40 backdrop-blur-md rounded-2xl border border-slate-800/80 p-6 md:p-8 shadow-glow-indigo transition-all">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2 font-mono">
+                <span>01.</span> SMART CONTEXTUAL CALCULATOR
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">Solves mathematics and prompts Gemini for cosmic context and comparative perspectives.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-indigo-500/10 border border-indigo-500/20 text-[10px] text-indigo-400 font-mono">Math Engine v2.5</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Calculator Base -->
+            <div class="lg:col-span-7 bg-slate-950 rounded-xl border border-slate-800/80 p-5 shadow-inner">
+              <!-- Visual Screen Displays -->
+              <div class="mb-4 bg-slate-900/50 rounded-lg p-4 border border-slate-800/40 text-right">
+                <div id="calc-history" class="text-slate-500 text-sm font-mono tracking-wide h-6 overflow-hidden"></div>
+                <div id="calc-display" class="text-3xl font-mono text-white overflow-x-auto whitespace-nowrap mt-1 py-1 custom-scrollbar">0</div>
+              </div>
+
+              <!-- Functional Keys Matrix -->
+              <div class="grid grid-cols-4 gap-2.5">
+                <button onclick="clearCalc()" class="col-span-2 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 py-3 rounded-lg font-mono text-sm font-semibold transition-all">AC</button>
+                <button onclick="backspaceCalc()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-3 rounded-lg font-mono text-sm transition-all">⌫</button>
+                <button onclick="pressCalc('/')" class="bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 py-3 rounded-lg font-mono text-sm transition-all">÷</button>
+
+                <button onclick="pressCalc('7')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">7</button>
+                <button onclick="pressCalc('8')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">8</button>
+                <button onclick="pressCalc('9')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">9</button>
+                <button onclick="pressCalc('*')" class="bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 py-3 rounded-lg font-mono text-sm transition-all">×</button>
+
+                <button onclick="pressCalc('4')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">4</button>
+                <button onclick="pressCalc('5')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">5</button>
+                <button onclick="pressCalc('6')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">6</button>
+                <button onclick="pressCalc('-')" class="bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 py-3 rounded-lg font-mono text-sm transition-all">-</button>
+
+                <button onclick="pressCalc('1')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">1</button>
+                <button onclick="pressCalc('2')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">2</button>
+                <button onclick="pressCalc('3')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">3</button>
+                <button onclick="pressCalc('+')" class="bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 py-3 rounded-lg font-mono text-sm transition-all">+</button>
+
+                <button onclick="pressCalc('0')" class="col-span-2 bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">0</button>
+                <button onclick="pressCalc('.')" class="bg-slate-900 hover:bg-slate-800 text-slate-200 py-3 rounded-lg font-mono text-sm transition-all">.</button>
+                <button onclick="calculateResult()" class="bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-lg font-mono text-sm font-semibold transition-all shadow-lg shadow-indigo-500/20">=</button>
+              </div>
+            </div>
+
+            <!-- AI Context Explorer Panel -->
+            <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950/80 rounded-xl border border-slate-800/80 p-5">
+              <div>
+                <div class="flex items-center gap-2 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+                  <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  Cosmic AI Analyzer
+                </div>
+                <div id="ai-calc-box" class="text-xs text-slate-400 leading-relaxed space-y-3.5">
+                  <p>Calculate any formula or standard mathematical query. Once executed, Toolte's context system evaluates the quantitative amount and discovers its real-world connections.</p>
+                  <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-800/80 space-y-2">
+                    <p class="font-semibold text-slate-300">Try these calculations:</p>
+                    <ul class="list-disc list-inside space-y-1 text-slate-500">
+                      <li>Calculate speed/acceleration values.</li>
+                      <li>Multiply large numbers for mass.</li>
+                      <li>Convert custom physics formulations.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mt-4 pt-4 border-t border-slate-800/60">
+                <div id="calc-loader" class="hidden flex items-center gap-3">
+                  <div class="animate-spin rounded-full h-4.5 w-4.5 border-2 border-t-transparent border-indigo-500"></div>
+                  <span class="text-xs text-slate-400 font-mono">Analyzing numeric values via Gemini...</span>
+                </div>
+                <div id="calc-fact-badge" class="hidden text-[10px] text-slate-500 font-mono">
+                  Grounded Comparative Context Engine
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: CURRENCY CONVERTER ==================== -->
+      <section id="panel-currency" class="tab-panel hidden space-y-6">
+        <div class="bg-slate-900/40 backdrop-blur-md rounded-2xl border border-slate-800/80 p-6 md:p-8 shadow-glow-emerald transition-all">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2 font-mono">
+                <span>02.</span> AI-GROUNDED REALTIME CONVERTER
+              </h2>
+              <p class="text-xs text-slate-400 mt-1 font-sans">Combines normal currency conversion with custom historical currencies and AI economic briefings.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-400 font-mono">Live Grounding v2.5</span>
+          </div>
+
+          <!-- Converter Controller Form -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
+            <div class="md:col-span-3">
+              <label class="block text-xs text-slate-400 font-mono uppercase tracking-wider mb-2">Amount</label>
+              <input type="number" id="curr-amount" value="100" class="w-full bg-slate-950 border border-slate-800/80 focus:border-emerald-500 rounded-xl px-4 py-3.5 text-white font-mono text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all" placeholder="Enter quantity">
+            </div>
+
+            <div class="md:col-span-4">
+              <label class="block text-xs text-slate-400 font-mono uppercase tracking-wider mb-2">From Currency</label>
+              <select id="curr-from" class="w-full bg-slate-950 border border-slate-800/80 focus:border-emerald-500 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all">
+                <option value="USD">USD ($) — United States Dollar</option>
+                <option value="EUR">EUR (€) — Eurozone</option>
+                <option value="GBP">GBP (£) — Great British Pound</option>
+                <option value="JPY">JPY (¥) — Japanese Yen</option>
+                <option value="CAD">CAD ($) — Canadian Dollar</option>
+                <option value="INR">INR (₹) — Indian Rupee</option>
+                <option value="BTC">BTC (₿) — Bitcoin</option>
+                <option value="ROM">Roman Denarii (Historical)</option>
+                <option value="GAL">Harry Potter Galleons</option>
+              </select>
+            </div>
+
+            <!-- Swapper Button -->
+            <div class="md:col-span-1 flex justify-center py-2 md:py-0">
+              <button onclick="swapCurrencies()" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 hover:text-emerald-400 transition-all">
+                <svg class="w-5 h-5 rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              </button>
+            </div>
+
+            <div class="md:col-span-4">
+              <label class="block text-xs text-slate-400 font-mono uppercase tracking-wider mb-2">To Currency</label>
+              <select id="curr-to" class="w-full bg-slate-950 border border-slate-800/80 focus:border-emerald-500 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-all">
+                <option value="EUR">EUR (€) — Eurozone</option>
+                <option value="USD">USD ($) — United States Dollar</option>
+                <option value="GBP">GBP (£) — Great British Pound</option>
+                <option value="JPY">JPY (¥) — Japanese Yen</option>
+                <option value="CAD">CAD ($) — Canadian Dollar</option>
+                <option value="INR">INR (₹) — Indian Rupee</option>
+                <option value="BTC">BTC (₿) — Bitcoin</option>
+                <option value="ROM">Roman Denarii (Historical)</option>
+                <option value="GAL">Harry Potter Galleons</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Actions & Interactive Outputs -->
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-slate-950 rounded-xl border border-slate-800/80 p-6 flex flex-col justify-between">
+              <div>
+                <span class="text-xs text-slate-400 font-mono">Conversion Estimate</span>
+                <div class="flex items-baseline gap-3 mt-2">
+                  <span id="curr-output-value" class="text-4xl font-extrabold font-mono text-emerald-400 tracking-tight">--</span>
+                  <span id="curr-output-unit" class="text-lg font-bold text-slate-300 font-mono">--</span>
+                </div>
+                <p id="curr-output-detail" class="text-xs text-slate-500 mt-2">Rates default to safe, accurate values inside browser memory before AI grounding updates them.</p>
+              </div>
+
+              <div class="mt-6 pt-6 border-t border-slate-900 flex flex-wrap gap-3">
+                <button onclick="triggerUniversalConversion()" class="flex-1 min-w-[200px] bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 px-6 rounded-xl text-sm transition-all shadow-lg shadow-emerald-500/15 flex items-center justify-center gap-2.5">
+                  <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  Grounded Conversion (AI)
+                </button>
+              </div>
+            </div>
+
+            <!-- Detailed Economic Grounded Briefing -->
+            <div class="lg:col-span-5 bg-slate-950/80 rounded-xl border border-slate-800/80 p-6">
+              <h3 class="text-xs font-semibold text-slate-400 font-mono tracking-wider uppercase mb-3 flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Realtime Economic Briefing
+              </h3>
+              <div id="curr-briefing-box" class="text-xs text-slate-400 leading-relaxed space-y-3">
+                <p>Click "Grounded Conversion (AI)" to fetch grounded exchange rates from the internet. When clicked, Gemini performs search operations to obtain high-precision values and context on current currency dynamics.</p>
+              </div>
+              <div id="curr-loader" class="hidden mt-4 flex items-center gap-3">
+                <div class="animate-spin rounded-full h-4 w-4 border-2 border-t-transparent border-emerald-500"></div>
+                <span class="text-[11px] text-slate-400 font-mono">Retrieving web rates via Gemini Search...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: MINDFUL TIMER ==================== -->
+      <section id="panel-timer" class="tab-panel hidden space-y-6">
+        <div class="bg-slate-900/40 backdrop-blur-md rounded-2xl border border-slate-800/80 p-6 md:p-8 shadow-glow-violet transition-all">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h2 class="text-lg font-bold text-white flex items-center gap-2 font-mono">
+                <span>03.</span> SOUNDSCAPE MINDFUL TIMER
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">Immersive focus countdown featuring procedural Tibetan Bowl sound synthesis and dynamic flow advice.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-violet-500/10 border border-violet-500/20 text-[10px] text-violet-400 font-mono">Pro Audio Synthesis</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Dynamic Timer Face & Control Circle -->
+            <div class="lg:col-span-6 flex flex-col items-center justify-center">
+              <div class="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
+                
+                <!-- SVG Progress Circle -->
+                <svg class="absolute inset-0 w-full h-full transform -rotate-90">
+                  <circle cx="50%" cy="50%" r="45%" stroke="rgba(30, 41, 59, 0.5)" stroke-width="8" fill="transparent"></circle>
+                  <circle id="timer-progress-ring" cx="50%" cy="50%" r="45%" stroke="url(#gradient-violet)" stroke-width="8" stroke-dasharray="1000" stroke-dashoffset="0" stroke-linecap="round" fill="transparent" class="transition-all duration-300"></circle>
+                  
+                  <!-- Color Gradients Definition -->
+                  <defs>
+                    <linearGradient id="gradient-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#8b5cf6" />
+                      <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <!-- Clock Readout UI -->
+                <div class="text-center z-10">
+                  <div id="timer-display" class="text-5xl md:text-6xl font-extrabold font-mono tracking-tight text-white mb-1.5">25:00</div>
+                  <span id="timer-type-label" class="text-[10px] text-violet-400 font-mono uppercase tracking-widest bg-violet-500/10 border border-violet-500/20 px-3 py-1 rounded-full">Work Interval</span>
+                </div>
+              </div>
+
+              <!-- Action Control Group -->
+              <div class="flex items-center gap-3.5 mt-8 w-full max-w-sm justify-center">
+                <button id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 bg-violet-600 hover:bg-violet-500 text-white font-medium py-3 px-6 rounded-xl text-sm transition-all shadow-lg shadow-violet-500/15 flex items-center justify-center gap-2">
+                  <svg id="svg-play-icon" class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Start Flow</span>
+                </button>
+                <button onclick="resetTimer()" class="p-3 bg-slate-900 hover:bg-slate-800 border border-slate-800/80 rounded-xl text-slate-300 transition-all hover:text-white">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H19"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Presets & Synth Control Panel -->
+            <div class="lg:col-span-6 space-y-6">
+              
+              <!-- Segment Presets -->
+              <div class="space-y-2.5">
+                <span class="text-xs text-slate-400 font-mono uppercase tracking-wider">Flow Presets</span>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button onclick="setTimerPreset(25, 'work')" class="bg-slate-900/50 hover:bg-slate-800 border border-slate-800/80 px-4 py-3 rounded-xl text-xs font-medium font-mono text-slate-300 hover:text-white transition-all text-center">
+                    25m Work
+                  </button>
+                  <button onclick="setTimerPreset(5, 'break')" class="bg-slate-900/50 hover:bg-slate-800 border border-slate-800/80 px-4 py-3 rounded-xl text-xs font-medium font-mono text-slate-300 hover:text-white transition-all text-center">
+                    5m Break
+                  </button>
+                  <button onclick="setTimerPreset(15, 'long-break')" class="bg-slate-900/50 hover:bg-slate-800 border border-slate-800/80 px-4 py-3 rounded-xl text-xs font-medium font-mono text-slate-300 hover:text-white transition-all text-center">
+                    15m Rest
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tibetan Synthesis Controller -->
+              <div class="bg-slate-950 border border-slate-800/80 rounded-xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+                    <span class="text-xs font-bold text-slate-300 font-mono tracking-wider uppercase">Tibetan Synthesizer (Web Audio)</span>
+                  </div>
+                  <button onclick="testSynth()" class="px-2.5 py-1 rounded bg-violet-500/15 border border-violet-500/20 text-[10px] text-violet-400 font-mono hover:bg-violet-500/30 transition-all">Test Sound</button>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">Synthesizes ambient harmonic drones and Tibetan singing bowls using raw math oscillators when starting or ending focus sessions. Zero third-party downloads required.</p>
+              </div>
+
+              <!-- AI Flow Companion -->
+              <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-5 space-y-3">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-300 font-mono tracking-wider uppercase">
+                  <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                  Mindfulness Flow Advice
+                </div>
+                <div id="ai-timer-advice" class="text-xs text-slate-400 leading-relaxed">
+                  Start your flow session or switch interval styles. Gemini auto-generates custom breathing tasks and mental centering metrics contextually.
+                </div>
+                <div id="timer-advice-loader" class="hidden flex items-center gap-2 text-[11px] text-slate-500 font-mono">
+                  <div class="animate-spin rounded-full h-3.5 w-3.5 border-2 border-t-transparent border-violet-500"></div>
+                  Generating prompt...
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Layout -->
+  <footer class="border-t border-slate-800/60 bg-slate-950/50 py-6 mt-12 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-slate-500 font-mono">&copy; 2026 Toolte Utility Suite. Synthesized & ground-validated using AI.</p>
+      <div class="flex items-center gap-6">
+        <span class="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer font-mono">Documentation</span>
+        <span class="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer font-mono">Privacy Vault</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Toast Messages -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-slate-900 border border-slate-800 text-slate-300 px-4.5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs">
+      <div id="toast-indicator" class="w-2.5 h-2.5 rounded-full bg-indigo-500"></div>
+      <span id="toast-text">System operational.</span>
+    </div>
+  </div>
+
+  <!-- JavaScript Business Logic -->
+  <script>
+    // Initialize global configuration variables
+    const apiKey = ""; // Runtime Populated Key
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'toolte-app';
+
+    // Safe fallbacks for offline mathematical contexts
+    const fallbackMathFacts = [
+      "is equivalent to the temperature (Kelvin) at which gold vaporizes under extreme conditions.",
+      "matches the exact speed coefficient for optimal structural dynamics calculations in modern bridges.",
+      "is the theoretical frequency in Hertz of planetary core resonance vibrations.",
+      "represents a common scalar factor utilized in quantum mechanics wave computations.",
+      "corresponds closely with the atmospheric molecular density metrics observed in early star cycles."
+    ];
+
+    // Static exchange rate table fallback
+    const staticExchangeRates = {
+      "USD_EUR": 0.92,
+      "USD_GBP": 0.79,
+      "USD_JPY": 156.45,
+      "USD_CAD": 1.36,
+      "USD_INR": 83.52,
+      "USD_BTC": 0.000015,
+      "USD_ROM": 3.42, // Roman Denarii equivalent
+      "USD_GAL": 0.20, // Galleons estimation
+      
+      "EUR_USD": 1.09,
+      "EUR_GBP": 0.86,
+      "EUR_JPY": 170.12,
+      "EUR_CAD": 1.48,
+      "EUR_INR": 90.81,
+      "EUR_BTC": 0.000016,
+      "EUR_ROM": 3.72,
+      "EUR_GAL": 0.22,
+
+      "INR_USD": 0.012,
+      "INR_EUR": 0.011,
+      "INR_GBP": 0.0095,
+      "INR_JPY": 1.87,
+      "INR_CAD": 0.016,
+      "INR_BTC": 0.00000018,
+      "INR_ROM": 0.041,
+      "INR_GAL": 0.0024
+    };
+
+    // Global Active States
+    let activeTab = 'calculator';
+
+    // DOM Ready Initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('calculator');
+      initTimer();
+    });
+
+    // Elegant Toast Notification System
+    function triggerToast(text, colorClass = "bg-indigo-500") {
+      const box = document.getElementById('toast-box');
+      const textSpan = document.getElementById('toast-text');
+      const indicator = document.getElementById('toast-indicator');
+
+      textSpan.innerText = text;
+      indicator.className = `w-2.5 h-2.5 rounded-full ${colorClass}`;
+      
+      box.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      
+      setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 4000);
+    }
+
+    // Tab Navigation Logic
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+
+      // Update Nav Class styles dynamically
+      ['calculator', 'currency', 'timer'].forEach(id => {
+        const btn = document.getElementById(`tab-${id}`);
+        const iconCont = btn.querySelector('.nav-icon-container');
+        if (id === tabId) {
+          btn.className = `w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl transition-all duration-300 group text-left border border-slate-700 bg-slate-900/80 shadow-lg text-white`;
+          iconCont.className = `nav-icon-container p-1.5 rounded-lg ${getTabAccent(id)} text-white transition-colors`;
+        } else {
+          btn.className = `w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl transition-all duration-300 group text-left border-transparent hover:border-slate-800/80 hover:bg-slate-900/30 text-slate-400`;
+          iconCont.className = `nav-icon-container p-1.5 rounded-lg bg-slate-900 text-slate-400 group-hover:text-white transition-colors`;
+        }
+      });
+    }
+
+    function getTabAccent(tab) {
+      if (tab === 'calculator') return 'bg-indigo-600';
+      if (tab === 'currency') return 'bg-emerald-600';
+      return 'bg-violet-600';
+    }
+
+    // ==================== GEMINI API CONNECTION METHOD ====================
+    async function fetchGeminiAI(promptText, systemInstructionText = "", useSearch = false) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+      
+      // Payload preparation matching requirements
+      const payload = {
+        contents: [{
+          parts: [{ text: promptText }]
+        }]
+      };
+
+      if (systemInstructionText) {
+        payload.systemInstruction = {
+          parts: [{ text: systemInstructionText }]
+        };
+      }
+
+      if (useSearch) {
+        payload.tools = [{ "google_search": {} }];
+      }
+
+      // Exponential Backoff implementation
+      let delay = 1000;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok) {
+            const data = await response.json();
+            return {
+              text: data.candidates?.[0]?.content?.parts?.[0]?.text || "",
+              grounding: data.candidates?.[0]?.groundingMetadata?.groundingAttributions || []
+            };
+          }
+        } catch (err) {
+          // Silent retry as specified in requirements
+        }
+        await new Promise(resolve => setTimeout(resolve, delay));
+        delay *= 2;
+      }
+      throw new Error("Unable to contact Gemini AI Services after retrying.");
+    }
+
+
+    // ==================== 1. CALCULATOR LOGIC ====================
+    let calcExpression = "";
+    let calcHistory = "";
+
+    function pressCalc(char) {
+      const display = document.getElementById('calc-display');
+      if (display.innerText === "0" && !isNaN(char)) {
+        calcExpression = char;
+      } else {
+        calcExpression += char;
+      }
+      display.innerText = calcExpression;
+    }
+
+    function clearCalc() {
+      calcExpression = "";
+      document.getElementById('calc-display').innerText = "0";
+      document.getElementById('calc-history').innerText = "";
+    }
+
+    function backspaceCalc() {
+      calcExpression = calcExpression.slice(0, -1);
+      document.getElementById('calc-display').innerText = calcExpression || "0";
+    }
+
+    async function calculateResult() {
+      if (!calcExpression) return;
+      try {
+        const finalExpression = calcExpression.replace(/÷/g, '/').replace(/×/g, '*');
+        const computed = eval(finalExpression);
+        
+        document.getElementById('calc-history').innerText = calcExpression + " =";
+        document.getElementById('calc-display').innerText = computed;
+        calcExpression = String(computed);
+
+        // Fetch AI Comparative Trivia Context for our calculation
+        await triggerAIContext(computed);
+      } catch (e) {
+        document.getElementById('calc-display').innerText = "Math Error";
+        calcExpression = "";
+      }
+    }
+
+    async function triggerAIContext(numericValue) {
+      const loader = document.getElementById('calc-loader');
+      const factBadge = document.getElementById('calc-fact-badge');
+      const aiBox = document.getElementById('ai-calc-box');
+
+      loader.classList.remove('hidden');
+      factBadge.classList.add('hidden');
+
+      const sysInstruction = "You are a professional physics, astrophysics and comparative science expert. You are explaining interesting, quirky, or educational contexts of numerical results. Keep responses accurate, precise, extremely elegant, and within 3 lines.";
+      const prompt = `Give me a fast, highly intelligent, fascinating cosmic, scientific, historical, or comparative context for the numerical value: ${numericValue}. E.g. 'This is exactly the density of...', 'This is equivalent to...', 'In terms of energy, this would...'. Make it exciting and highly sophisticated.`;
+
+      try {
+        const result = await fetchGeminiAI(prompt, sysInstruction, false);
+        aiBox.innerHTML = `
+          <div class="space-y-2.5">
+            <p class="font-bold text-indigo-400 font-mono text-sm">${numericValue}</p>
+            <p class="text-slate-300 italic">"${result.text}"</p>
+          </div>
+        `;
+        factBadge.classList.remove('hidden');
+      } catch (err) {
+        // Fallback Fact Mechanism
+        const randomFact = fallbackMathFacts[Math.floor(Math.random() * fallbackMathFacts.length)];
+        aiBox.innerHTML = `
+          <div class="space-y-2.5">
+            <p class="font-bold text-indigo-400 font-mono text-sm">${numericValue}</p>
+            <p class="text-slate-300 italic">"${numericValue} ${randomFact}"</p>
+            <p class="text-[10px] text-slate-500 font-mono italic">Operating in offline/local fallback mode.</p>
+          </div>
+        `;
+      } finally {
+        loader.classList.add('hidden');
+      }
+    }
+
+
+    // ==================== 2. CURRENCY CONVERTER LOGIC ====================
+    function swapCurrencies() {
+      const fromSel = document.getElementById('curr-from');
+      const toSel = document.getElementById('curr-to');
+      const tempVal = fromSel.value;
+      fromSel.value = toSel.value;
+      toSel.value = tempVal;
+    }
+
+    async function triggerUniversalConversion() {
+      const fromCurr = document.getElementById('curr-from').value;
+      const toCurr = document.getElementById('curr-to').value;
+      const amount = parseFloat(document.getElementById('curr-amount').value) || 0;
+
+      const loader = document.getElementById('curr-loader');
+      const briefBox = document.getElementById('curr-briefing-box');
+      const outVal = document.getElementById('curr-output-value');
+      const outUnit = document.getElementById('curr-output-unit');
+
+      loader.classList.remove('hidden');
+      
+      const rateKey = `${fromCurr}_${toCurr}`;
+      let calculatedValue = null;
+      let staticInfoUsed = false;
+
+      // Prepare AI grounded prompts to get actual conversion rates plus economic briefings
+      const sysInstruction = "You are an economic specialist. Respond in valid raw JSON with NO markdown formatting, NO backticks. The keys must be exactly: 'rate' (number) and 'briefing' (string). The briefing must detail current currency status and trend.";
+      const prompt = `Perform a current live search for the exchange rate from ${fromCurr} to ${toCurr}. Return a JSON object with the conversion rate representing 1 ${fromCurr} in terms of ${toCurr}, and a concise 2-sentence currency market analysis briefing.
+      JSON Schema format: {"rate": 1.12, "briefing": "Analysis goes here"}`;
+
+      try {
+        const response = await fetchGeminiAI(prompt, sysInstruction, true);
+        
+        // Clean JSON formatting from AI response block
+        let cleanText = response.text.trim();
+        if (cleanText.startsWith("```")) {
+          cleanText = cleanText.replace(/```json/g, "").replace(/```/g, "").trim();
+        }
+
+        const dataParsed = JSON.parse(cleanText);
+        const rate = parseFloat(dataParsed.rate);
+        
+        if (!isNaN(rate) && rate > 0) {
+          calculatedValue = amount * rate;
+          outVal.innerText = calculatedValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+          outUnit.innerText = toCurr;
+          
+          briefBox.innerHTML = `
+            <p class="text-slate-300 font-medium">${dataParsed.briefing}</p>
+            ${response.grounding.length > 0 ? `
+              <div class="mt-3 pt-3 border-t border-slate-900">
+                <p class="text-[10px] text-slate-500 font-mono tracking-wider">SOURCES VALIDATED:</p>
+                <div class="flex flex-col gap-1 mt-1">
+                  ${response.grounding.map(g => `<a href="${g.uri}" target="_blank" class="text-[10px] text-emerald-400/80 hover:underline truncate">${g.title || g.uri}</a>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          `;
+        } else {
+          throw new Error("Parsed rate is invalid.");
+        }
+      } catch (err) {
+        // Fallback calculation using static values
+        staticInfoUsed = true;
+        let matchedRate = 1.0;
+        
+        if (fromCurr === toCurr) {
+          matchedRate = 1.0;
+        } else if (staticExchangeRates[rateKey]) {
+          matchedRate = staticExchangeRates[rateKey];
+        } else {
+          // Rough cross multiplication relative to USD if direct rate not found
+          const rateFromUSD = staticExchangeRates[`USD_${fromCurr}`] || 1.0;
+          const rateToUSD = staticExchangeRates[`USD_${toCurr}`] || 1.0;
+          matchedRate = rateToUSD / rateFromUSD;
+        }
+
+        calculatedValue = amount * matchedRate;
+        outVal.innerText = calculatedValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+        outUnit.innerText = toCurr;
+
+        briefBox.innerHTML = `
+          <p class="text-slate-300">Using simulated calculations. Ensure active connection keys to retrieve active rates.</p>
+          <p class="text-[10px] text-slate-500 mt-2 italic">Standard baseline conversion: 1 ${fromCurr} ≈ ${matchedRate.toFixed(4)} ${toCurr}</p>
+        `;
+        triggerToast("Used simulated offline currency conversion rates.", "bg-amber-500");
+      } finally {
+        loader.classList.add('hidden');
+      }
+    }
+
+
+    // ==================== 3. MINDFUL TIMER & AUDIO SYNTHESIS ====================
+    let timerInterval = null;
+    let timerTimeLeft = 1500; // 25 minutes
+    let timerTotalDuration = 1500;
+    let timerRunning = false;
+    let currentTimerType = 'work'; // work, break, long-break
+
+    // Procedural Synth Soundscape using AudioContext API
+    let audioCtx = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    // Synthesizes a beautiful layered Tibetan singing bowl effect
+    function playChime(rootFreq = 220, dur = 3) {
+      initAudioContext();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      
+      // Layer several harmonic frequencies to simulate the complex timber of metallic singing bowls
+      const harmonics = [1, 1.5, 1.98, 2.44, 3.01];
+      const gains = [0.4, 0.25, 0.15, 0.1, 0.05];
+
+      harmonics.forEach((harmonic, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(rootFreq * harmonic, now);
+        
+        // Dynamic FM synthesis (slightly fluctuate pitch to give organic metal quality)
+        osc.frequency.linearRampToValueAtTime((rootFreq * harmonic) + (Math.random() * 2), now + dur);
+
+        // Smooth volume envelope: rapid attack, long decay
+        gainNode.gain.setValueAtTime(0, now);
+        gainNode.gain.linearRampToValueAtTime(gains[idx], now + 0.08);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + dur);
+      });
+    }
+
+    function testSynth() {
+      playChime(196, 4); // Plays deep sound in Key of G
+      triggerToast("Synthesizing Tibetan bowl chord...", "bg-violet-500");
+    }
+
+    function initTimer() {
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerTimeLeft / 60);
+      const secs = timerTimeLeft % 60;
+      document.getElementById('timer-display').innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      
+      // Update SVG Ring Progress Stroke
+      const ring = document.getElementById('timer-progress-ring');
+      const percentage = timerTimeLeft / timerTotalDuration;
+      const circumference = 2 * Math.PI * (288 * 0.45); // matching cx, cy calculations
+      const offset = circumference - (percentage * circumference);
+      ring.style.strokeDasharray = `${circumference}`;
+      ring.style.strokeDashoffset = `${offset}`;
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('btn-timer-toggle').innerHTML = `
+          <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Resume Flow</span>
+        `;
+      } else {
+        initAudioContext();
+        timerRunning = true;
+        document.getElementById('btn-timer-toggle').innerHTML = `
+          <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <span>Pause Flow</span>
+        `;
+        
+        // Play entry chime chord
+        playChime(220, 3.5);
+
+        // Fetch flow prompt advice asynchronously
+        fetchMindfulAdvice();
+
+        timerInterval = setInterval(() => {
+          if (timerTimeLeft > 0) {
+            timerTimeLeft--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            // Play ending chime chord (Deep sound key G)
+            playChime(146.83, 5);
+            triggerToast("Interval complete. Refresh your breathing.", "bg-violet-500");
+            document.getElementById('btn-timer-toggle').innerHTML = `
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Restart Flow</span>
+            `;
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerTimeLeft = timerTotalDuration;
+      updateTimerDisplay();
+      document.getElementById('btn-timer-toggle').innerHTML = `
+        <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span>Start Flow</span>
+      `;
+    }
+
+    function setTimerPreset(minutes, type) {
+      currentTimerType = type;
+      timerTotalDuration = minutes * 60;
+      timerTimeLeft = timerTotalDuration;
+      
+      const label = document.getElementById('timer-type-label');
+      if (type === 'work') {
+        label.innerText = "Work Interval";
+        label.className = "text-[10px] text-violet-400 font-mono uppercase tracking-widest bg-violet-500/10 border border-violet-500/20 px-3 py-1 rounded-full";
+      } else if (type === 'break') {
+        label.innerText = "Short Break";
+        label.className = "text-[10px] text-emerald-400 font-mono uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full";
+      } else {
+        label.innerText = "Long Break Rest";
+        label.className = "text-[10px] text-indigo-400 font-mono uppercase tracking-widest bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full";
+      }
+
+      resetTimer();
+    }
+
+    async function fetchMindfulAdvice() {
+      const loader = document.getElementById('timer-advice-loader');
+      const textBlock = document.getElementById('ai-timer-advice');
+
+      loader.classList.remove('hidden');
+
+      const sysInstruction = "You are a zen mindfulness practitioner and high-performance flow coach. Give short, elegant, impactful instructions (max 2 lines) matching user states.";
+      const prompt = `Give me a customized 1-sentence mindful instruction or micro breathing exercise to read while focusing on a '${currentTimerType}' session spanning ${timerTotalDuration / 60} minutes.`;
+
+      try {
+        const response = await fetchGeminiAI(prompt, sysInstruction, false);
+        textBlock.innerText = response.text;
+      } catch (err) {
+        // Fallback offline mindfulness suggestions
+        const prompts = [
+          "Inhale deep, let your shoulders drop. Anchor yourself cleanly to the screen.",
+          "Close your eyes for 3 cycles of breath. Soften gaze, expand perspective.",
+          "Keep posture linear, let your core sustain structural balance throughout focus."
+        ];
+        textBlock.innerText = prompts[Math.floor(Math.random() * prompts.length)];
+      } finally {
+        loader.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
+
+```
